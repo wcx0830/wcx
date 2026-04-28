@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>旅途光影 - 个人旅行摄影博客</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">旅途光影</a>
+            <nav class="nav-links">
+                <a href="index.html" class="active">首页</a>
+                <a href="#" class="nav-item">分类</a>
+                <a href="#" class="nav-item">关于</a>
+                <a href="register.html" class="nav-item">注册</a>
+            </nav>
+            <div class="datetime" id="datetime"></div>
+        </div>
+    </header>
+
+    <!-- 主内容区域 -->
+    <main class="main-container">
+        <!-- 左侧博文列表区 (68%) -->
+        <section class="content-area">
+            <div class="posts-grid">
+                <!-- 博文卡片1 -->
+                <article class="post-card">
+                    <div class="post-image-wrapper">
+                        <img class="lazy-image" data-src="https://picsum.photos/600/400?random=1" alt="冰岛极光之旅">
+                    </div>
+                    <div class="post-content">
+                        <h3 class="post-title">冰岛极光之旅：追逐北极光的七个夜晚</h3>
+                        <p class="post-excerpt">在冰岛的寒冬里，我踏上了追寻极光的旅程。七个夜晚的等待与守候，终于迎来了那场震撼心灵的绿色舞...</p>
+                        <div class="post-meta">
+                            <span class="post-date">2026-04-25</span>
+                            <button class="read-more-btn">阅读更多</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 博文卡片2 -->
+                <article class="post-card">
+                    <div class="post-image-wrapper">
+                        <img class="lazy-image" data-src="https://picsum.photos/600/400?random=2" alt="京都樱花季">
+                    </div>
+                    <div class="post-content">
+                        <h3 class="post-title">京都樱花季：古寺与落樱的浪漫邂逅</h3>
+                        <p class="post-excerpt">四月的京都，樱花如雪般飘落。漫步在哲学之道，探访清水寺，每一帧都是值得珍藏的画面...</p>
+                        <div class="post-meta">
+                            <span class="post-date">2026-04-20</span>
+                            <button class="read-more-btn">阅读更多</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 博文卡片3 -->
+                <article class="post-card">
+                    <div class="post-image-wrapper">
+                        <img class="lazy-image" data-src="https://picsum.photos/600/400?random=3" alt="撒哈拉沙漠星空">
+                    </div>
+                    <div class="post-content">
+                        <h3 class="post-title">撒哈拉沙漠星空：在无光污染之地仰望银河</h3>
+                        <p class="post-excerpt">深入摩洛哥的撒哈拉沙漠腹地，在帐篷外铺上毯子，抬头便是亿万星辰构成的璀璨银河...</p>
+                        <div class="post-meta">
+                            <span class="post-date">2026-04-15</span>
+                            <button class="read-more-btn">阅读更多</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 博文卡片4 -->
+                <article class="post-card">
+                    <div class="post-image-wrapper">
+                        <img class="lazy-image" data-src="https://picsum.photos/600/400?random=4" alt="挪威峡湾风光">
+                    </div>
+                    <div class="post-content">
+                        <h3 class="post-title">挪威峡湾风光：大自然雕刻的壮丽画卷</h3>
+                        <p class="post-excerpt">乘船穿梭在盖朗厄尔峡湾，两岸是直插云霄的悬崖峭壁，瀑布从千米高空倾泻而下...</p>
+                        <div class="post-meta">
+                            <span class="post-date">2026-04-10</span>
+                            <button class="read-more-btn">阅读更多</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 博文卡片5 -->
+                <article class="post-card">
+                    <div class="post-image-wrapper">
+                        <img class="lazy-image" data-src="https://picsum.photos/600/400?random=5" alt="托斯卡纳田园">
+                    </div>
+                    <div class="post-content">
+                        <h3 class="post-title">托斯卡纳田园：意大利乡村的金黄夏日</h3>
+                        <p class="post-excerpt">起伏的丘陵、成排的柏树、古老的庄园，托斯卡纳的夏天是一幅流动的油画...</p>
+                        <div class="post-meta">
+                            <span class="post-date">2026-04-05</span>
+                            <button class="read-more-btn">阅读更多</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 博文卡片6 -->
+                <article class="post-card">
+                    <div class="post-image-wrapper">
+                        <img class="lazy-image" data-src="https://picsum.photos/600/400?random=6" alt="尼泊尔雪山徒步">
+                    </div>
+                    <div class="post-content">
+                        <h3 class="post-title">尼泊尔雪山徒步：在安纳普尔纳遇见天堂</h3>
+                        <p class="post-excerpt">十五天的徒步旅程，从热带雨林到高山雪线，每一天都在挑战极限，每一眼都是人间仙境...</p>
+                        <div class="post-meta">
+                            <span class="post-date">2026-04-01</span>
+                            <button class="read-more-btn">阅读更多</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 右侧侧边栏 (32%) -->
+        <aside class="sidebar">
+            <!-- 博主简介 -->
+            <div class="blogger-profile">
+                <img src="https://picsum.photos/150/150?random=10" alt="博主头像" class="blogger-avatar">
+                <h4 class="blogger-name">摄影师李明</h4>
+                <p class="blogger-bio">热爱旅行与摄影，用镜头记录世界的美好。已走过40+国家，期待与你分享旅途中的光影故事。</p>
+            </div>
+
+            <!-- 搜索框 -->
+            <div class="search-box">
+                <input type="text" placeholder="搜索博文..." class="search-input">
+                <button class="search-btn">搜索</button>
+            </div>
+
+            <!-- 热门标签云 -->
+            <div class="tag-cloud">
+                <h4 class="section-title">热门标签</h4>
+                <div class="tags">
+                    <a href="#" class="tag">极光</a>
+                    <a href="#" class="tag">樱花</a>
+                    <a href="#" class="tag">沙漠</a>
+                    <a href="#" class="tag">星空</a>
+                    <a href="#" class="tag">峡湾</a>
+                    <a href="#" class="tag">田园</a>
+                    <a href="#" class="tag">徒步</a>
+                    <a href="#" class="tag">日落</a>
+                </div>
+            </div>
+
+            <!-- 订阅按钮 -->
+            <a href="register.html" class="subscribe-btn">订阅博主</a>
+        </aside>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p>&copy; 2026 旅途光影 - 个人旅行摄影博客 | All Rights Reserved</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
