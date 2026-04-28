@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户注册 - 旅途光影</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="register-page">
+    <!-- 顶部导航栏 -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">旅途光影</a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-item">首页</a>
+                <a href="#" class="nav-item">分类</a>
+                <a href="#" class="nav-item">关于</a>
+                <a href="register.html" class="active">注册</a>
+            </nav>
+            <div class="datetime" id="datetime"></div>
+        </div>
+    </header>
+
+    <!-- 注册表单区域 -->
+    <main class="register-main">
+        <div class="register-card">
+            <h2 class="register-title">创建您的账号</h2>
+            <p class="register-subtitle">加入我们，记录旅途中的美好瞬间</p>
+            
+            <form id="registerForm" class="register-form">
+                <!-- 昵称 -->
+                <div class="form-group">
+                    <label for="nickname" class="form-label">昵称</label>
+                    <input type="text" id="nickname" name="nickname" class="form-input" placeholder="请输入您的昵称" required>
+                </div>
+
+                <!-- 电子邮箱 -->
+                <div class="form-group">
+                    <label for="email" class="form-label">电子邮箱</label>
+                    <input type="email" id="email" name="email" class="form-input" placeholder="请输入您的邮箱地址" required>
+                </div>
+
+                <!-- 登录密码 -->
+                <div class="form-group">
+                    <label for="password" class="form-label">登录密码</label>
+                    <input type="password" id="password" name="password" class="form-input" placeholder="请设置6位以上密码" required minlength="6">
+                </div>
+
+                <!-- 确认密码 -->
+                <div class="form-group">
+                    <label for="confirmPassword" class="form-label">确认密码</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" class="form-input" placeholder="请再次输入密码" required>
+                </div>
+
+                <!-- 最常去的旅行地 -->
+                <div class="form-group">
+                    <label for="travelPlace" class="form-label">最常去的旅行地</label>
+                    <select id="travelPlace" name="travelPlace" class="form-select" required>
+                        <option value="">请选择旅行地</option>
+                        <option value="mountain">山区高原</option>
+                        <option value="beach">海滨岛屿</option>
+                        <option value="city">都市古镇</option>
+                        <option value="forest">森林草原</option>
+                        <option value="desert">沙漠戈壁</option>
+                        <option value="polar">极地冰川</option>
+                    </select>
+                </div>
+
+                <!-- 摄影偏好 -->
+                <div class="form-group">
+                    <label class="form-label">摄影偏好（多选）</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="preference" value="landscape">
+                            <span>风光摄影</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="preference" value="portrait">
+                            <span>人像摄影</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="preference" value="street">
+                            <span>街头纪实</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="preference" value="wildlife">
+                            <span>野生动物</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="preference" value="astro">
+                            <span>星空天文</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="preference" value="food">
+                            <span>美食摄影</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 验证码 -->
+                <div class="form-group">
+                    <label for="captcha" class="form-label">验证码</label>
+                    <div class="captcha-wrapper">
+                        <input type="text" id="captcha" name="captcha" class="form-input captcha-input" placeholder="请输入4位验证码" required maxlength="4">
+                        <div class="captcha-display" id="captchaDisplay" title="点击刷新验证码">
+                            <span id="captchaCode"></span>
+                        </div>
+                        <button type="button" class="captcha-refresh-btn" id="captchaRefreshBtn" title="刷新验证码">
+                            ↻
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 提交按钮 -->
+                <button type="submit" class="submit-btn">立即注册</button>
+
+                <!-- 已有账号链接 -->
+                <div class="login-link-wrapper">
+                    <p>已有账号？<a href="#" class="login-link">去登录</a></p>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p>&copy; 2026 旅途光影 - 个人旅行摄影博客 | All Rights Reserved</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
