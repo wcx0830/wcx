@@ -7,6 +7,7 @@
  * 2. 随机验证码生成与校验（必做交互②）
  * 3. 图片懒加载 + 淡入动画（自主交互①）
  * 4. 导航栏滚动吸顶 + 毛玻璃效果（自主交互②）
+ * 5. 轮播图自动播放与手动切换（新增功能）
  */
 
 // ========================================
@@ -236,6 +237,123 @@ function initStickyNavbar() {
 }
 
 // ========================================
+// 功能⑤：轮播图自动播放与手动切换
+// 支持自动播放、左右按钮切换、指示器点击
+// ========================================
+let currentSlide = 0; // 当前幻灯片索引
+let slideCount = 0; // 幻灯片总数
+let carouselTimer = null; // 自动播放定时器
+let autoPlayInterval = 5000; // 自动播放间隔（5秒）
+
+// 初始化轮播图
+function initCarousel() {
+    const carouselTrack = document.getElementById('carouselTrack');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const indicatorsContainer = document.getElementById('indicators');
+    
+    // 检查是否在主页（存在轮播图元素）
+    if (!carouselTrack || !indicatorsContainer) {
+        return; // 不在主页则不执行
+    }
+    
+    // 获取所有幻灯片
+    const slides = carouselTrack.querySelectorAll('.carousel-slide');
+    slideCount = slides.length;
+    
+    if (slideCount === 0) {
+        return;
+    }
+    
+    // 创建指示器
+    createIndicators(indicatorsContainer, slideCount);
+    
+    // 绑定左右按钮事件
+    if (prevBtn) {
+        prevBtn.addEventListener('click', function() {
+            goToSlide(currentSlide - 1);
+            resetAutoPlay();
+        });
+    }
+    
+    if (nextBtn) {
+        nextBtn.addEventListener('click', function() {
+            goToSlide(currentSlide + 1);
+            resetAutoPlay();
+        });
+    }
+    
+    // 启动自动播放
+    startAutoPlay();
+}
+
+// 创建指示器
+function createIndicators(container, count) {
+    container.innerHTML = ''; // 清空容器
+    
+    for (let i = 0; i < count; i++) {
+        const indicator = document.createElement('div');
+        indicator.classList.add('indicator');
+        if (i === 0) {
+            indicator.classList.add('active');
+        }
+        
+        // 绑定点击事件
+        indicator.addEventListener('click', function() {
+            goToSlide(i);
+            resetAutoPlay();
+        });
+        
+        container.appendChild(indicator);
+    }
+}
+
+// 切换到指定幻灯片
+function goToSlide(index) {
+    const carouselTrack = document.getElementById('carouselTrack');
+    const indicators = document.querySelectorAll('.carousel-indicators .indicator');
+    
+    // 处理循环逻辑
+    if (index < 0) {
+        index = slideCount - 1;
+    } else if (index >= slideCount) {
+        index = 0;
+    }
+    
+    currentSlide = index;
+    
+    // 移动轨道
+    carouselTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+    
+    // 更新指示器状态
+    indicators.forEach(function(indicator, i) {
+        if (i === currentSlide) {
+            indicator.classList.add('active');
+        } else {
+            indicator.classList.remove('active');
+        }
+    });
+}
+
+// 下一张幻灯片
+function nextSlide() {
+    goToSlide(currentSlide + 1);
+}
+
+// 启动自动播放
+function startAutoPlay() {
+    carouselTimer = setInterval(nextSlide, autoPlayInterval);
+}
+
+// 重置自动播放
+function resetAutoPlay() {
+    if (carouselTimer) {
+        clearInterval(carouselTimer);
+    }
+    startAutoPlay();
+}
+
+// ========================================
 // 页面加载完成后初始化所有功能
 // ========================================
 document.addEventListener('DOMContentLoaded', function() {
@@ -250,4 +368,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // 初始化导航栏吸顶效果
     initStickyNavbar();
+    
+    // 初始化轮播图
+    initCarousel();
 });
